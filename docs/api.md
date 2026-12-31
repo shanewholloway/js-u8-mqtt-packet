@@ -26,15 +26,15 @@ To facilitate simple and correct use, the `mqtt_encode_xxx(ns, mqtt_writer)` fun
 #### Bundles
 
 - MQTT v5 packet encoding/decoding including v4 (3.1.1) support
-  - Default: `import 'u8-mqtt-packet'` exports everything from `codex_v5_full.js`
-  - Everything for server and client: `import 'u8-mqtt-packet/esm/codex_v5_full.js'`
-  - Only client support: `import 'u8-mqtt-packet/esm/codex_v5_lean.js'`
-  - Only client support with debug strings: `import 'u8-mqtt-packet/esm/codex_v5_client.js'`
+  - Default: `import 'u8-mqtt-packet'` exports everything from `codec_v5_full.js`
+  - Everything for server and client: `import 'u8-mqtt-packet/esm/codec_v5_full.js'`
+  - Only client support: `import 'u8-mqtt-packet/esm/codec_v5_lean.js'`
+  - Only client support with debug strings: `import 'u8-mqtt-packet/esm/codec_v5_client.js'`
 
 - MQTT v4 (3.1.1) packet encoding/decoding, **excluding** v5 support
-  - Everything for server and client: `import 'u8-mqtt-packet/esm/codex_v4_full.js'`
-  - Only client support: `import 'u8-mqtt-packet/esm/codex_v4_lean.js'`
-  - Only client support with debug strings: `import 'u8-mqtt-packet/esm/codex_v4_client.js'`
+  - Everything for server and client: `import 'u8-mqtt-packet/esm/codec_v4_full.js'`
+  - Only client support: `import 'u8-mqtt-packet/esm/codec_v4_lean.js'`
+  - Only client support with debug strings: `import 'u8-mqtt-packet/esm/codec_v4_client.js'`
 
 
 #### Specific Packets
