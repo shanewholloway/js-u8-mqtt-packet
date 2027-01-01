@@ -25,36 +25,38 @@ Targeting [MQTT-3.1.1 (v4)][spec-3.1.1] and [MQTT-5.0.0 (v5)][spec-5.0.0] compat
 
 ## Use
 
-```javascript
-import {mqtt_session_v4} from 'u8-mqtt-packet'
-const [mqtt_decode, mqtt_encode] = mqtt_session_v4()
+Create a codec with `mqtt_pkt_ctx` and use its methods to encode a CONNECT packet
+as a `Uint8Array` and decode it back into a packet object.
 
-const u8_pkt = mqtt_encode('connect', {
+```javascript
+import { mqtt_pkt_ctx, mqtt_opts_v5 } from 'u8-mqtt-packet'
+
+const codec = mqtt_pkt_ctx(5, mqtt_opts_v5)
+const u8_pkt = codec.encode_pkt('connect', {
   keep_alive: 60,
-  flags: 0,
+  flags: { clean_start: true },
   client_id: 'readme',
 })
 
-console.log(u8_pkt)
+const packet = codec.decode_pkt(u8_pkt)
+console.log(packet.type, packet.mqtt_level, packet.client_id) // connect 5 readme
+```
 
-/*
-  Uint8Array(20) [16,18,0,4,77,81,84,84,4,0,0,60,0,6,114,101,97,100,109,101]
-*/
+For MQTT 3.1.1, use `mqtt_pkt_ctx(4, mqtt_opts_v5)` instead. The default bundle
+supports both protocol levels. See the [runnable example](./demo/example_session.js).
 
+### UTF-8 support
 
-console.log(mqtt_decode(u8_pkt))
+The codec uses the global `TextEncoder` and `TextDecoder` for UTF-8 strings.
+If your runtime lacks these APIs, install a polyfill before encoding or decoding.
+For example, when bundling for a k6 environment without these globals, include
+[`text-encoding`](https://www.npmjs.com/package/text-encoding) in your bundle:
 
-/*
-  [
-    {
-      b0: 16,
-      mqtt_level: 4,
-      flags: [Number (_connect_flags_): 0],
-      keep_alive: 60,
-      client_id: 'readme'
-    }
-  ]
-*/
+```javascript
+import { TextEncoder, TextDecoder } from 'text-encoding'
+
+if (typeof globalThis.TextEncoder === 'undefined') globalThis.TextEncoder = TextEncoder
+if (typeof globalThis.TextDecoder === 'undefined') globalThis.TextDecoder = TextDecoder
 ```
 
 
